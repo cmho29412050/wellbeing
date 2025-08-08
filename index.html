@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一個環工博士的心靈淨化之旅 | PERMANENT 幸福方程式</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --teal-50: #f0fdfa;
+            --teal-100: #ccfbf1;
+            --teal-500: #14b8a6;
+            --teal-600: #0d9488;
+            --gray-600: #4b5563;
+            --gray-800: #1f2937;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .card-hover-effect {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        .modal {
+            transition: opacity 0.3s ease;
+        }
+        .modal-content {
+            transition: transform 0.3s ease;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--teal-500);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .synergy-node {
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        .synergy-node:hover {
+            transform: scale(1.1);
+            background-color: var(--teal-500);
+            color: white;
+        }
+        .radio-label input:checked + span {
+            background-color: var(--teal-500);
+            color: white;
+            border-color: var(--teal-600);
+        }
+        .radio-label span {
+            transition: all 0.2s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white/80 backdrop-blur-sm shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-teal-600">PERMANENT</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="nav-link text-gray-600">關於作者</a>
+                <a href="#model" class="nav-link text-gray-600">幸福方程式</a>
+                <a href="#test" class="nav-link text-gray-600">幸福羅盤</a>
+                <a href="#contact" class="nav-link text-gray-600">與我聯繫</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden focus:outline-none">
+                <i class="fas fa-bars text-2xl text-teal-600"></i>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white">
+            <a href="#about" class="block py-3 px-6 text-sm hover:bg-teal-50">關於作者</a>
+            <a href="#model" class="block py-3 px-6 text-sm hover:bg-teal-50">幸福方程式</a>
+            <a href="#test" class="block py-3 px-6 text-sm hover:bg-teal-50">幸福羅盤</a>
+            <a href="#contact" class="block py-3 px-6 text-sm hover:bg-teal-50">與我聯繫</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-teal-50 to-teal-100 text-gray-800">
+        <div class="container mx-auto px-6 py-32 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 text-teal-800">一個環工博士的心靈淨化之旅</h1>
+            <p class="text-lg md:text-2xl mb-8 text-gray-600">探索 PERMANENT 幸福方程式，設計屬於你的永續幸福人生。</p>
+            <a href="#model" class="bg-teal-500 hover:bg-teal-600 text-white font-bold py-3 px-8 rounded-full transition duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">立即探索</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                 <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">關於作者：何俊明 博士</h2>
+                 <div class="md:grid md:grid-cols-5 md:gap-12 items-center">
+                     <div class="md:col-span-2 text-center md:text-right">
+                         <div class="inline-block p-8 border-l-4 border-teal-200">
+                            <p class="text-xl italic text-gray-500">"我們內在的世界，難道不也像一個亟需細心照護的生態系統嗎？"</p>
+                         </div>
+                     </div>
+                     <div class="md:col-span-3 mt-8 md:mt-0">
+                        <p class="text-gray-600 mb-4 text-lg">從南台灣嘉義的田野到國立台灣大學的博士殿堂，我的人生是一段從「外在環境」到「內在心靈」的跨界探索之旅。</p>
+                        <p class="text-gray-600 mb-4">身為一名環境工程師與大學教師，我曾致力於解決廢水處理的難題。然而，在面對人生的挑戰與對內在平衡的渴望下，我偶然遇見了正念冥想。這把鑰匙，開啟了我探索心靈科學的大門。</p>
+                        <p class="text-gray-600">我發現，我們內心的壓力、焦慮，如同環境中的污染物，也需要一套系統化的「淨化」機制。這份體悟，促使我融合工程學的系統思維、跨領域的學術研究與個人實踐，發展出「PERMANENT 幸福方程式」，希望能幫助更多人找到那份可持續的、內在的豐盛與平靜。</p>
+                     </div>
+                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERMANENT Model Section -->
+    <section id="model" class="bg-teal-50 py-24">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">PERMANENT 幸福方程式</h2>
+            <p class="text-center text-gray-600 mb-16 text-lg">一套提升內在心理素質的操作手冊，由九個相輔相成的關鍵要素組成。</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Cards will be generated by JS -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Synergy Section -->
+    <section id="synergy" class="py-24 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">幸福的協同效應：一個心靈生態系</h2>
+            <p class="max-w-3xl mx-auto text-gray-600 mb-12 text-lg">PERMANENT 的九大要素並非獨立運作，而是像一個豐富的生態系統，彼此支持、相互滋養。提升其中一個要素，往往會激起正向的漣漪，帶動其他要素一起提升，形成「越活越幸福」的良性循環。</p>
+            <div id="synergy-diagram" class="max-w-3xl mx-auto flex flex-wrap justify-center items-center gap-4">
+                <!-- Synergy nodes will be generated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Self-Test Section -->
+    <section id="test" class="bg-gray-100 py-24">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">【幸福羅盤】: PERMANENT 幸福感自我檢測</h2>
+            <div class="max-w-4xl mx-auto bg-white p-8 md:p-12 rounded-xl shadow-lg">
+                <p class="text-gray-600 mb-8 text-lg">請根據您近一個月來的真實感受，為下列描述評分 (1分 = 非常不同意, 5分 = 非常同意)。這將幫助您了解目前的狀態，並找到最能為您賦能的部分。</p>
+                <form id="wellbeing-form">
+                    <!-- Questions will be generated by JS -->
+                    <div class="text-center mt-12">
+                        <button type="submit" class="bg-teal-500 hover:bg-teal-600 text-white font-bold py-4 px-10 rounded-full transition duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">查看我的幸福羅盤</button>
+                    </div>
+                </form>
+                <div id="test-results" class="hidden mt-12 p-8 bg-teal-50 rounded-lg border border-teal-200">
+                    <h3 class="text-2xl font-bold mb-4 text-teal-800">你的幸福羅盤分析</h3>
+                    <div id="results-chart" class="mb-6"></div>
+                    <p id="results-summary" class="text-gray-700 text-lg"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24">
+        <div class="container mx-auto px-6">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">與我聯繫</h2>
+                <p class="text-gray-600 mb-8 text-lg">如果您對 PERMANENT 幸福方程式有任何疑問，或希望邀請演講、合作，歡迎隨時與我聯繫。</p>
+            </div>
+            <form class="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-lg">
+                <div class="mb-6">
+                    <label for="name" class="block text-gray-700 font-bold mb-2">姓名</label>
+                    <input type="text" id="name" name="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 transition" required>
+                </div>
+                <div class="mb-6">
+                    <label for="email" class="block text-gray-700 font-bold mb-2">電子郵件</label>
+                    <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 transition" required>
+                </div>
+                <div class="mb-6">
+                    <label for="message" class="block text-gray-700 font-bold mb-2">訊息</label>
+                    <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 transition" required></textarea>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="bg-teal-500 hover:bg-teal-600 text-white font-bold py-4 px-10 rounded-full transition duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">送出訊息</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-10">
+        <div class="container mx-auto px-6 text-center">
+            <p class="font-bold text-lg mb-2">PERMANENT</p>
+            <p>&copy; 2025 何俊明博士. All Rights Reserved.</p>
+            <div class="flex justify-center space-x-6 mt-6">
+                <a href="#" class="hover:text-teal-400 transition"><i class="fab fa-facebook-f text-xl"></i></a>
+                <a href="#" class="hover:text-teal-400 transition"><i class="fab fa-linkedin-in text-xl"></i></a>
+                <a href="#" class="hover:text-teal-400 transition"><i class="fas fa-envelope text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Structure -->
+    <div id="modal-container"></div>
+
+    <script>
+        // Data for the PERMANENT model and Self-Test
+        const permanentModelData = [
+            { id: 'P', title: 'P - 當下覺察', icon: 'fa-anchor', color: 'red', summary: '在混亂中為心靈定錨，透過正念，溫柔地回到唯一真實存在的「現在」。', detail: '正念是透過刻意地、不加評判地，專注於當下此刻，所升起的覺察。它幫助我們在紛亂的思緒中，錨定片刻的寧靜與清明，為大腦進行「作業系統」升級，是啟動整個幸福方程式的鑰匙。' },
+            { id: 'E1', title: 'E - 情緒智能', icon: 'fa-brain', color: 'orange', summary: '駕馭內在的天氣，解讀情緒信號，學習與情緒共舞，而非被其掌控。', detail: '情緒是內在的「儀表板信號」，高EQ並非沒有情緒，而是培養與情緒共舞的能力。它包含自我覺察、自我管理、同理心與人際關係管理，是維持內心穩定與人際和諧的「控制系統」。' },
+            { id: 'R', title: 'R - 人際關係', icon: 'fa-users', color: 'yellow', summary: '打造最穩固的「社會基礎設施」，溫暖、穩定的人際連結是幸福的基石。', detail: '高品質的人際連結是預測長久幸福的最強因子。健康的關係如同一個「心靈生態系統」，需要透過感恩、同理心與真誠的溝通來持續灌溉與維護。' },
+            { id: 'M', title: 'M - 生命意義', icon: 'fa-star', color: 'green', summary: '點亮人生旅程的「北極星」，為生命找到方向感與堅持下去的力量。', detail: '尋找並實現生命的意義，是人類最根本的內在驅動力。我們可以透過「創造的價值」、「經驗的價值」與「態度的價值」三條路徑，來為自己的人生旅程定義方向，賦予其堅持的力量。' },
+            { id: 'A', title: 'A - 成就感', icon: 'fa-trophy', color: 'blue', summary: '點燃內在的「成長引擎」，從克服挑戰與看見進步中，獲得真實的肯定。', detail: '真實的成就感源於為有意義的目標投入、克服挑戰後，內心湧現的勝任感。它由「恆毅力」與「真實自豪感」作為燃料，並透過「專案管理」的思維來規劃達成路徑。' },
+            { id: 'N1', title: 'N - 充足睡眠', icon: 'fa-moon', color: 'indigo', summary: '身心充電的「黃金維修期」，是維持健康與最佳效能的絕對必需品。', detail: '睡眠並非關機，而是大腦進行「排毒」、記憶「存檔」與情緒「校準」的關鍵時刻。建立規律作息與良好的睡眠衛生，是對身心最基礎也最重要的投資。' },
+            { id: 'E2', title: 'E - 規律運動', icon: 'fa-dumbbell', color: 'purple', summary: '活化身心的「能量發電廠」，不僅鍛鍊身體，更是提升情緒的天然良方。', detail: '運動是天然的壓力舒緩閥與快樂推進器。它能釋放腦內啡、提升專注力與記憶力。找到你所熱愛的「動感」活動，並將其融入生活，是為幸福感注入活力的最有效途徑之一。' },
+            { id: 'N2', title: 'N - 均衡營養', icon: 'fa-utensils', color: 'pink', summary: '為幸福人生「加對油」，吃對食物，滋養大腦，穩定情緒。', detail: '「腸道是第二個大腦」，我們吃的每一口食物都在為情緒與思考提供基礎材料。選擇多樣化的原型食物，並練習「正念飲食」，是為幸福人生添加最優質燃料的具體行動。' },
+            { id: 'T', title: 'T - 積極思維', icon: 'fa-lightbulb', color: 'cyan', summary: '你的「心態」決定你的世界，培養成長心態，擁抱挑戰，從失敗中學習。', detail: '我們的信念決定了我們如何詮釋世界。「成長心態」相信能力可以透過努力鍛鍊，將挑戰視為機會，從失敗中汲取養分。這是一個能顯著提升人生「運算能力」與「進化能力」的關鍵心態。' }
+        ];
+
+        const testQuestions = [
+            { category: 'P - 當下覺察', question: '我能夠覺察到自己當下的念頭與感受，而不立即做出評價或被其淹沒。' },
+            { category: 'P - 當下覺察', question: '在日常生活中，我能刻意地將注意力帶回到當下正在發生的事情上。' },
+            { category: 'E - 情緒智能', question: '我通常能清楚地辨識並理解自己當下正在經歷的情緒是什麼。' },
+            { category: 'E - 情緒智能', question: '當我感受到強烈情緒時，我能有效地管理自己的反應，而不是被情緒沖昏頭。' },
+            { category: 'R - 人際關係', question: '在我的人際網絡中，我擁有至少一段能給我帶來深刻情感支持的關係。' },
+            { category: 'R - 人際關係', question: '我會主動投入時間與精力來維護我認為重要的人際關係。' },
+            { category: 'M - 生命意義', question: '我覺得我的生活有明確的目標感和方向感，知道自己為何而活。' },
+            { category: 'M - 生命意義', question: '我目前所從事的事情對我個人而言是有意義且有價值的。' },
+            { category: 'A - 成就感', question: '當我為達成目標而努力並取得進展時，我會感到真實的自豪感與滿足。' },
+            { category: 'A - 成就感', question: '我相信透過持續的努力，我能夠提升自己的能力並達成重要的目標。' },
+            { category: 'N - 充足睡眠', question: '我通常能獲得足夠且品質良好的睡眠，讓我在白天感到精力充沛。' },
+            { category: 'E - 規律運動', question: '我每週都有規律地進行對身心有益的身體活動。' },
+            { category: 'N - 均衡營養', question: '我會注意日常飲食的均衡與多樣性，傾向選擇能滋養身體的原型食物。' },
+            { category: 'T - 積極思維', question: '我相信我的基本能力是可以透過努力、學習和經驗來培養與發展的。' },
+            { category: 'T - 積極思維', question: '我傾向於將挑戰視為學習和成長的機會，而不是無法克服的威脅。' }
+        ];
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const modelCardContainer = document.querySelector('#model .grid');
+            const modalContainer = document.getElementById('modal-container');
+            const form = document.getElementById('wellbeing-form');
+            const resultsContainer = document.getElementById('test-results');
+            const resultsSummary = document.getElementById('results-summary');
+            const synergyDiagram = document.getElementById('synergy-diagram');
+            const resultsChart = document.getElementById('results-chart');
+
+            // Generate PERMANENT model cards
+            permanentModelData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-white p-8 rounded-xl shadow-lg card-hover-effect flex flex-col';
+                card.innerHTML = `
+                    <div class="flex items-center mb-4">
+                        <div class="bg-${item.color}-100 text-${item.color}-500 p-4 rounded-full mr-4 text-xl"><i class="fas ${item.icon}"></i></div>
+                        <h3 class="text-2xl font-bold">${item.title}</h3>
+                    </div>
+                    <p class="text-gray-600 flex-grow">${item.summary}</p>
+                    <button data-modal-id="${item.id}" class="mt-6 text-teal-500 hover:text-teal-700 font-bold self-start">了解更多 →</button>
+                `;
+                modelCardContainer.appendChild(card);
+            });
+            
+            // Generate Synergy Diagram
+            permanentModelData.forEach(item => {
+                const node = document.createElement('div');
+                node.className = 'synergy-node bg-teal-100 text-teal-800 font-semibold py-2 px-4 rounded-full cursor-pointer';
+                node.textContent = item.title.split(' - ')[1];
+                node.dataset.modalId = item.id;
+                synergyDiagram.appendChild(node);
+            });
+            synergyDiagram.addEventListener('click', e => {
+                if(e.target.matches('.synergy-node')) {
+                    openModal(e.target.dataset.modalId);
+                }
+            });
+
+
+            // Generate Modals
+            permanentModelData.forEach(item => {
+                const modal = document.createElement('div');
+                modal.id = `modal-${item.id}`;
+                modal.className = 'modal hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 opacity-0 pointer-events-none';
+                modal.innerHTML = `
+                    <div class="modal-content bg-white rounded-lg shadow-xl w-full max-w-2xl p-8 relative transform scale-95 overflow-y-auto max-h-full">
+                        <button class="close-modal absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-2xl z-10">&times;</button>
+                        <div>
+                            <div class="flex items-center mb-4">
+                                <div class="bg-${item.color}-100 text-${item.color}-500 p-3 rounded-full mr-4"><i class="fas ${item.icon}"></i></div>
+                                <h2 class="text-3xl font-bold">${item.title}</h2>
+                            </div>
+                            <p class="text-gray-700">${item.detail}</p>
+                        </div>
+                    </div>
+                `;
+                modalContainer.appendChild(modal);
+            });
+
+            // Modal open/close logic
+            function openModal(modalId) {
+                const modal = document.getElementById(`modal-${modalId}`);
+                modal.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    modal.classList.remove('opacity-0', 'pointer-events-none');
+                    modal.querySelector('.modal-content').classList.remove('scale-95');
+                });
+            }
+
+            function closeModal(modal) {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                modal.querySelector('.modal-content').classList.add('scale-95');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            }
+
+            modelCardContainer.addEventListener('click', e => {
+                if (e.target.matches('[data-modal-id]')) {
+                    openModal(e.target.dataset.modalId);
+                }
+            });
+
+            modalContainer.addEventListener('click', e => {
+                if (e.target.matches('.close-modal') || e.target.matches('.modal')) {
+                    closeModal(e.target.closest('.modal'));
+                }
+            });
+
+            // Generate Self-Test questions
+            testQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'mb-8';
+                questionDiv.innerHTML = `
+                    <p class="font-semibold mb-3">${index + 1}. ${q.category}</p>
+                    <p class="text-gray-700 mb-4">${q.question}</p>
+                    <div class="flex justify-between items-center">
+                        ${[1, 2, 3, 4, 5].map(val => `
+                            <label class="radio-label cursor-pointer">
+                                <input type="radio" name="q${index}" value="${val}" class="sr-only" required>
+                                <span class="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center border-2 border-gray-300 rounded-full font-bold text-gray-500">${val}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+                form.insertBefore(questionDiv, form.lastElementChild);
+            });
+            
+            // Self-Test form submission
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                const formData = new FormData(form);
+                const scores = {};
+                let totalScore = 0;
+                let count = 0;
+
+                testQuestions.forEach((q, index) => {
+                    const value = formData.get(`q${index}`);
+                    if (!value) return;
+                    const score = parseInt(value, 10);
+                    const category = q.category.split(' - ')[1];
+                    if (!scores[category]) {
+                        scores[category] = { total: 0, count: 0 };
+                    }
+                    scores[category].total += score;
+                    scores[category].count++;
+                    totalScore += score;
+                    count++;
+                });
+                
+                if (count < testQuestions.length) {
+                    // Using a more subtle notification instead of alert()
+                    const submitButton = form.querySelector('button[type="submit"]');
+                    const originalText = submitButton.textContent;
+                    submitButton.textContent = '請完成所有問題！';
+                    submitButton.classList.add('bg-red-500');
+                    setTimeout(() => {
+                        submitButton.textContent = originalText;
+                        submitButton.classList.remove('bg-red-500');
+                    }, 2000);
+                    return;
+                }
+
+                const avgScore = totalScore / count;
+                
+                // Generate results chart
+                resultsChart.innerHTML = '';
+                for (const category in scores) {
+                    const avg = scores[category].total / scores[category].count;
+                    const percentage = (avg / 5) * 100;
+                    const barColor = percentage > 80 ? 'bg-teal-500' : percentage > 60 ? 'bg-yellow-500' : 'bg-red-500';
+                    
+                    const chartItem = document.createElement('div');
+                    chartItem.className = 'mb-4';
+                    chartItem.innerHTML = `
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-semibold text-gray-700">${category}</span>
+                            <span class="font-bold text-gray-800">${avg.toFixed(1)}</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div class="${barColor} h-2.5 rounded-full" style="width: ${percentage}%"></div>
+                        </div>
+                    `;
+                    resultsChart.appendChild(chartItem);
+                }
+
+
+                let summaryText = `您的幸福感總平均為 ${avgScore.toFixed(1)} 分。`;
+                if (avgScore >= 4) {
+                    summaryText += ' 整體來看，您的幸福感處於一個非常健康和積極的水平！請繼續保持這些滋養您身心的好習慣。圖表中的長條顯示了您在各個面向的優勢。';
+                } else if (avgScore >= 3) {
+                    summaryText += ' 您在通往幸福的道路上走得很穩健，在許多方面都做得不錯。可以留意圖表中長度較短的項目，它們是您未來可以持續成長的潛力所在。';
+                } else {
+                    summaryText += ' 這是一個很好的起點，讓我們看見了可以努力的方向。PERMANENT 模型中的每一個要素都是可以學習和培養的技能，您可以從圖表中分數較低的項目開始著手。';
+                }
+
+                resultsSummary.textContent = summaryText;
+                resultsContainer.classList.remove('hidden');
+                resultsContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+        });
+    </script>
+
+</body>
+</html>
